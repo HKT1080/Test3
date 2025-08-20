@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Giả lập Shop Random Acc</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #eee;
+      text-align: center;
+      padding: 50px;
+    }
+    .card {
+      background: #222;
+      border-radius: 15px;
+      padding: 20px;
+      max-width: 400px;
+      margin: auto;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+    button {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      background: #4cafef;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover { background: #3399dd; }
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>🎲 Shop Random Acc (Giả Lập)</h2>
+    <p>Giá mở túi: 149,000đ</p>
+    <button onclick="openBox()">Mở Túi Mù</button>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    const price = 149000;
+    const values = {
+      "SS": 50000,
+      "3S_dorm": 400000,
+      "3S_xin": 1500000
+    };
+
+    const probabilities = {
+      "SS": 0.85,
+      "3S_dorm": 0.13,
+      "3S_xin": 0.02
+    };
+
+    function openBox() {
+      let r = Math.random();
+      let cumulative = 0;
+      let accType = "SS";
+      for (let [key, p] of Object.entries(probabilities)) {
+        cumulative += p;
+        if (r <= cumulative) { accType = key; break; }
+      }
+
+      let value = values[accType];
+      let profit = price - value;
+      let msg = "Bạn nhận được: <b>" + accType + "</b><br>Giá trị acc: " + value.toLocaleString() + "đ";
+      msg += "<br>Lời/Lỗ: " + profit.toLocaleString() + "đ";
+      document.getElementById("result").innerHTML = msg;
+    }
+  </script>
+</body>
+</html>
